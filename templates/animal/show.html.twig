@@ -1,0 +1,62 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ animal.nom }} - Fiche d’adoption{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-md-6">
+            {% if animal.image %}
+                <img src="{{ asset('uploads/images/' ~ animal.image) }}" class="img-fluid rounded" alt="{{ animal.nom }}">
+            {% endif %}
+        </div>
+        <div class="col-md-6">
+            <h1 class="mb-4">{{ animal.nom }}</h1>
+
+            <h5>🐾 Informations de base</h5>
+            <ul>
+                <li>Race : {{ animal.race }}</li>
+                <li>Âge : {{ animal.age }} ans</li>
+                <li>Sexe : {{ animal.sexe }}</li>
+                <li>Espèce : {{ animal.espece }}</li>
+                <li>Taille : {{ animal.taille }}</li>
+                <li>Poids : {{ animal.poids }} kg</li>
+                <li>Couleur : {{ animal.couleur }}</li>
+            </ul>
+
+            <h5>🩺 Santé</h5>
+            <ul>
+                <li>Vacciné(e) : {{ animal.vaccine ? 'Oui' : 'Non' }}</li>
+                <li>Carnet de santé : {{ animal.carnetSante ? 'Oui' : 'Non' }}</li>
+            </ul>
+
+            <h5>💖 Comportement</h5>
+            <ul>
+                <li>Caractère : {{ animal.caractere }}</li>
+                <li>Sociable avec les animaux : {{ animal.sociableAnimaux ? 'Oui' : 'Non' }}</li>
+                <li>Sociable avec les enfants : {{ animal.sociableEnfants ? 'Oui' : 'Non' }}</li>
+                <li>Habitudes : {{ animal.habitudes }}</li>
+            </ul>
+
+            <h5>🏠 Adoption</h5>
+            <ul>
+                <li>Lieu actuel : {{ animal.lieu }}</li>
+                <li>Ville / Région : {{ animal.ville }}</li>
+                <li>Statut : {{ animal.statut }}</li>
+            </ul>
+
+            <div class="text-center mt-4">
+                <a href="{{ path('app_adoption_request', { id: animal.id }) }}" class="btn btn-success btn-lg">
+                    🐾 Adopter {{ animal.nom }}
+                </a>
+            </div>
+
+            {% for message in app.flashes('success') %}
+                <div class="alert alert-success mt-3">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}
